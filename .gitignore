@@ -1,0 +1,79 @@
+# =============================================================================
+# Terraform — Local working directory
+# =============================================================================
+# Contains downloaded provider binaries (~100MB), cached modules, and
+# internal state. Never commit this.
+.terraform/
+.terraform.tfstate
+
+# Dependency lock file — KEEP THIS (like package-lock.json)
+# .terraform.lock.hcl  ← do NOT ignore this one
+
+# =============================================================================
+# State files
+# =============================================================================
+# This project uses a remote GCS backend, but guard against accidental
+# local state creation.
+terraform.tfstate
+terraform.tfstate.backup
+*.tfstate
+*.tfstate.*
+
+# =============================================================================
+# Plan files
+# =============================================================================
+# Binary plan files can contain sensitive values in plaintext.
+tfplan
+*.tfplan
+*.tfplan.json
+
+# =============================================================================
+# Variable files — SENSITIVE
+# =============================================================================
+# terraform.tfvars contains db_password and other secrets.
+# Commit terraform.tfvars.example (no real values) instead.
+*.tfvars
+*.tfvars.json
+# Allow the example template
+!*.tfvars.example
+
+# =============================================================================
+# Sensitive output files
+# =============================================================================
+# infrastructure-outputs.json exposes live IPs, endpoints, and SA emails.
+infrastructure-outputs.json
+*-outputs.json
+
+# =============================================================================
+# Terraform override files
+# =============================================================================
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+
+# =============================================================================
+# Crash and debug logs
+# =============================================================================
+crash.log
+crash.*.log
+
+# =============================================================================
+# Credentials & secrets (belt-and-suspenders)
+# =============================================================================
+*.pem
+*.key
+*.p12
+*.json.key
+service-account*.json
+credentials*.json
+
+# =============================================================================
+# OS / Editor noise
+# =============================================================================
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+*.swo

@@ -1,0 +1,9 @@
+# Copy this file to terraform.tfvars and fill in real values.
+# NEVER commit terraform.tfvars to version control.
+
+project_id     = "your-gcp-project-id"
+region         = "asia-south1"
+zone           = "asia-south1-a"
+env            = "dev"
+gke_node_count = 2
+db_password    = "REPLACE_WITH_A_STRONG_PASSWORD"
